@@ -1,0 +1,2083 @@
+.action-icon {
+    display: inline-grid;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    place-items: center;
+    color: var(--primary);
+    line-height: 0
+}
+
+.action-icon svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+/* common styles */
+/* VietSpecialty emblem used consistently in page headers and footers. */
+.logo-mark {
+    display: block;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: transparent
+}
+
+.logo-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain
+}
+
+.logo-wordmark {
+    display: block;
+    flex: 0 1 148px;
+    width: 148px;
+    height: auto;
+    object-fit: contain
+}
+
+.logo strong {
+    color: var(--primary);
+    font-size: 20px
+}
+
+/* Header search: crisp centered magnifier and a compact submit button. */
+body .headrow form.searchbox {
+    gap: 8px;
+    padding-left: 12px;
+    padding-right: 5px
+}
+
+body .headrow form.searchbox>.search-icon {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    place-items: center;
+    color: var(--text-secondary);
+    line-height: 0
+}
+
+body .headrow form.searchbox>.search-icon svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8
+}
+
+body .headrow form.searchbox>button {
+    flex: 0 0 90px !important;
+    width: 90px !important;
+    min-width: 90px !important;
+    max-width: 90px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    border-radius: 7px !important;
+    font-size: 0.8125rem !important
+}
+
+@media(max-width:600px) {
+    body .headrow form.searchbox>button {
+        flex-basis: 80px !important;
+        width: 80px !important;
+        min-width: 80px !important;
+        max-width: 80px !important;
+        height: 33px !important;
+        min-height: 33px !important;
+        font-size: 0.75rem !important
+    }
+}
+
+/* Keep keyboard and click focus on the search field calm and consistent. */
+body .headrow form.searchbox input:focus,
+body .headrow form.searchbox input:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: transparent !important
+}
+
+body .headrow form.searchbox:focus-within {
+    outline: none;
+    outline-offset: 0;
+    border-color: var(--border);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent)
+}
+
+body .headrow form.searchbox>button:focus-visible {
+    outline: 2px solid var(--primary) !important;
+    outline-offset: 2px !important
+}
+
+/* Keep the secondary search fields calm while they are focused. */
+body .provinces-page .province-search:focus-within,
+body .stores-page .store-search:focus-within {
+    outline: none;
+    border-color: var(--border);
+    background: var(--surface);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent)
+}
+
+body .provinces-page .province-search input:focus,
+body .provinces-page .province-search input:focus-visible,
+body .stores-page .store-search input:focus,
+body .stores-page .store-search input:focus-visible {
+    outline: none;
+    box-shadow: none
+}
+
+body .admin-page .admin-table-controls input[type="search"]:focus,
+body .admin-page .admin-table-controls input[type="search"]:focus-visible {
+    outline: none;
+    border-color: var(--border);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent)
+}
+
+@media (max-width: 600px) {
+    .logo-wordmark {
+        flex-basis: 132px;
+        width: 132px
+    }
+}
+
+/* Unified VietSpecialty color system */
+:root {
+    --content-width: 1440px;
+    --primary: #365246;
+    --primary-hover: #2d463c;
+    --primary-light: #7e9781;
+    --primary-soft: #e6eee4;
+    --section-background: #eef3ec;
+    --accent: #ae593e;
+    --gold: #e5bf7e;
+    --gold-ink: #906322;
+    --sand: #efe3cf;
+    --background: #f8f6f0;
+    --surface: #ffffff;
+    --text-primary: #28342d;
+    --text-secondary: #5e6c61;
+    --text-muted: #68746b;
+    --border: #dfe6df;
+    --danger: #c6534d;
+    --success: #39845b;
+    --warning: var(--gold);
+    --info: #547d91;
+    --shadow-rgb: 54, 82, 70;
+    --surface-rgb: 255, 255, 255;
+    --shadow: 0 12px 32px rgba(var(--shadow-rgb), 0.08);
+}
+
+body {
+    color: var(--text-primary);
+    background-color: var(--background);
+    background-image: none;
+}
+
+.admin-page {
+    background-color: var(--background);
+    background-image: none;
+}
+
+.header {
+    background: var(--surface);
+    border-bottom-color: var(--border);
+    box-shadow: 0 4px 18px rgba(var(--shadow-rgb), 0.051);
+}
+
+.nav {
+    background: var(--primary);
+}
+
+.nav a {
+    color: color-mix(in srgb, var(--surface) 86%, transparent);
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--gold);
+    background: color-mix(in srgb, var(--surface) 8%, transparent);
+}
+
+.nav a.active::after {
+    background: var(--gold);
+}
+
+.action-link:hover,
+.header .action-link:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.header .cart-count,
+.header .favorite-count {
+    color: var(--accent);
+}
+
+.btn {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--surface);
+}
+
+.btn:hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+    box-shadow: var(--shadow);
+}
+
+.btn:active,
+.searchbox button:active,
+.filter-apply:active,
+.admin-page .btn-primary:active {
+    transform: translateY(1px);
+    filter: brightness(.86);
+}
+
+.searchbox button,
+.filter-apply,
+.admin-page .btn-primary {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--surface);
+}
+
+.searchbox button:hover,
+.filter-apply:hover,
+.admin-page .btn-primary:hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+    box-shadow: var(--shadow);
+}
+
+body .headrow form.searchbox>button {
+    border-color: var(--primary) !important;
+    background: var(--primary) !important;
+    color: var(--surface) !important;
+}
+
+body .headrow form.searchbox>button:hover,
+body .headrow form.searchbox>button:active {
+    border-color: var(--primary) !important;
+    background: var(--primary) !important;
+    filter: brightness(.91);
+}
+
+.btn-outline {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.product-card,
+.category-card,
+.filter-panel,
+.store-card,
+.cart-list,
+.detail-layout,
+.admin-shell {
+    border-color: var(--border);
+    box-shadow: 0 7px 22px rgba(var(--shadow-rgb), 0.051);
+}
+
+.product-card,
+.category-card,
+.store-card,
+.cart-list,
+.detail-layout,
+.admin-shell {
+    background-color: var(--surface);
+}
+
+.product-card:hover,
+.category-card:hover,
+.store-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 13px 28px rgba(var(--shadow-rgb), 0.11);
+}
+
+.product-card .tag {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--primary);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.detail-page .detail-image-tag,
+.detail-page .detail-location {
+    border-color: var(--gold);
+    background: var(--sand);
+    color: var(--primary);
+}
+
+.detail-page .detail-discount {
+    border: 1px solid var(--danger);
+    background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+    color: var(--danger);
+}
+
+.product-info h3,
+.store-card h3 {
+    color: var(--text-primary);
+}
+
+.product-location,
+.store-card p {
+    color: var(--text-secondary);
+}
+
+.old-price,
+.price small,
+.detail-page #detail-old-price {
+    color: var(--text-secondary);
+}
+
+.tag,
+.filter-chip,
+.category-pill,
+.admin-category-pill {
+    border-color: var(--sand);
+    background: var(--sand);
+    color: var(--primary);
+}
+
+.price,
+.product-price,
+.seller-stat strong,
+.admin-price {
+    color: var(--primary);
+}
+
+.rating,
+.detail-page .detail-stars {
+    color: var(--gold-ink);
+}
+
+.searchbox:focus-within,
+.province-search:focus-within,
+.store-search:focus-within,
+.admin-table-controls input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.search-suggestion:hover,
+.search-suggestion.active,
+.search-suggestion[aria-selected=true],
+body .headrow .searchbox .search-suggestions>button.search-suggestion:hover,
+body .headrow .searchbox .search-suggestions>button.search-suggestion.active,
+body .headrow .searchbox .search-suggestions>button.search-suggestion[aria-selected=true],
+body .headrow .searchbox .search-suggestions>button.search-suggestion-all:hover,
+body .headrow .searchbox .search-suggestions>button.search-suggestion-all.active {
+    background: var(--primary-soft) !important;
+    color: var(--primary) !important;
+}
+
+.text-link:hover,
+.breadcrumbs a:hover {
+    color: var(--accent);
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+/* Keep the footer off screen until the page template has mounted. */
+#page-content:not(:has(> *)) ~ .footer {
+    visibility: hidden;
+}
+
+.order-tools,
+.admin-order-head,
+#order-history .order-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    overflow-wrap: anywhere;
+}
+
+.order-tools {
+    justify-content: flex-start;
+    margin: 16px 0;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.order-tools small {
+    margin-left: auto;
+}
+
+.order-tools select,
+.shipment-select,
+.shipment-button {
+    max-width: 100%;
+    min-height: 40px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.shipment-select {
+    background-color: var(--primary-soft);
+}
+
+.shipment-button {
+    justify-self: end;
+    background: var(--primary);
+    color: var(--surface);
+}
+
+.shipment-button:hover {
+    background: var(--primary-hover);
+}
+
+.admin-order-head span.is-cancelled,
+#order-history .is-cancelled {
+    color: #953b30;
+    background: #fceee9;
+}
+
+#order-history .order-item,
+.admin-order-item {
+    overflow-wrap: anywhere;
+}
+
+/* Shared footer for all VietSpecialty pages. */
+.footer {
+    margin-top: 28px;
+    padding: 34px 0 16px;
+    background: var(--primary);
+    color: var(--surface);
+}
+
+.footer > .container {
+    width: min(var(--content-width), calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .85fr 1fr;
+    gap: 24px clamp(32px, 6vw, 96px);
+    max-width: 1180px;
+    margin: 0 auto 26px;
+    text-align: left;
+}
+
+.footer-grid > * {
+    min-width: 0;
+}
+
+.footer h4 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: .035em;
+}
+
+.footer p,
+.footer a {
+    margin: 0;
+    color: var(--section-background);
+    font-size: .9375rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.footer a {
+    text-decoration: none;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer a:focus-visible {
+    outline-color: var(--gold);
+}
+
+.footer .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 14px;
+}
+
+.footer .logo-wordmark {
+    min-width: 0;
+}
+
+.footer-brand p {
+    max-width: 38ch;
+}
+
+.footer-links a {
+    display: block;
+    width: fit-content;
+    padding-block: 3px;
+}
+
+.footer-student {
+    display: grid;
+    gap: 6px;
+    padding-top: 3px;
+}
+
+.footer-student strong {
+    color: var(--sand);
+    font-weight: 600;
+}
+
+.footer .footer-project {
+    border-top: 1px solid rgba(255, 255, 255, .22);
+    padding-top: 14px;
+    text-align: center;
+    text-wrap: balance;
+    font-size: .875rem;
+    color: var(--sand);
+}
+
+body.auth-page {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1.3fr;
+        max-width: 620px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-brand p {
+        max-width: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .footer {
+        padding-top: 24px;
+    }
+
+    .footer > .container {
+        width: calc(100% - 36px);
+    }
+
+    .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        margin-bottom: 20px;
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+    }
+
+    .footer-links h4 {
+        grid-column: 1 / -1;
+        margin-bottom: 4px;
+    }
+
+    .footer-links a {
+        padding-block: 8px;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline-color: var(--accent);
+}
+
+.btn:disabled,
+button:disabled,
+input:disabled,
+select:disabled {
+    border-color: var(--border);
+    background: var(--primary-soft);
+    color: var(--text-secondary);
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.toast {
+    background: var(--primary);
+    color: var(--surface);
+}
+
+/* Home: light, product-first content with brand color reserved for key actions. */
+.home-page .hero-card {
+    border: 0;
+    background: var(--primary);
+    box-shadow: none;
+}
+
+.home-page .hero-stamp {
+    border: 2px solid var(--gold);
+    background: var(--sand);
+    color: var(--primary);
+}
+
+.home-page .hero-copy,
+.home-page .hero-copy h1,
+.home-page .hero-copy p {
+    color: var(--surface);
+}
+
+.home-page .hero-copy .eyebrow {
+    color: var(--gold);
+}
+
+.home-page .hero-copy h1 em {
+    color: var(--gold);
+}
+
+.home-page .hero-highlights b {
+    color: var(--gold);
+}
+
+.home-page .hero-highlights {
+    color: color-mix(in srgb, var(--surface) 86%, transparent);
+}
+
+.home-page .hero-buttons .btn {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--primary-hover);
+}
+
+.home-page .hero-buttons .btn:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    filter: brightness(.94);
+}
+
+.home-page .hero-buttons .btn-outline {
+    border-color: color-mix(in srgb, var(--surface) 50%, transparent);
+    background: color-mix(in srgb, var(--surface) 6%, transparent);
+    color: var(--surface);
+}
+
+.home-page .hero-buttons .btn-outline:hover {
+    background: color-mix(in srgb, var(--surface) 12%, transparent);
+}
+
+.home-page .hero-buttons .btn:active,
+.home-page .hero-buttons .btn-outline:active {
+    transform: translateY(1px);
+}
+
+.home-page .hero-image {
+    background: var(--sand);
+}
+
+
+.home-page .home-categories {
+    background: var(--background);
+}
+
+.home-page main > .section:nth-of-type(3) {
+    background: var(--section-background);
+}
+
+.home-page .home-regions {
+    background: var(--primary-soft);
+}
+
+.home-page main > .section:nth-of-type(5) {
+    background: var(--surface);
+}
+
+.home-page .home-journey {
+    background: var(--primary);
+    color: var(--surface);
+    border-top: 5px solid var(--gold);
+    border-bottom: 5px solid var(--sand);
+}
+
+.home-page .home-journey .section-head h2,
+.home-page .home-journey .section-head p,
+.home-page .home-journey .section-head .eyebrow {
+    color: var(--surface);
+}
+
+.home-page .home-journey .journey-arrow {
+    color: var(--gold);
+}
+
+.home-page .home-journey .journey-card {
+    border-color: var(--sand);
+    background: var(--sand);
+    box-shadow: none;
+}
+
+.home-page .home-journey .journey-number {
+    color: var(--primary-light);
+}
+
+.home-page .home-journey .journey-icon {
+    background: var(--surface);
+    color: var(--primary);
+}
+
+.home-page .home-journey .journey-card>b {
+    color: var(--primary);
+}
+
+.home-page .home-journey .journey-card>small {
+    color: var(--text-secondary);
+}
+
+.home-page .home-journey .journey-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.home-page .home-journey .section-head .eyebrow {
+    color: var(--gold);
+}
+
+.home-page main > .section:nth-of-type(7) {
+    background: var(--background);
+}
+
+.home-page .banner {
+    border-color: var(--gold);
+    background: var(--sand);
+}
+
+.home-page .banner h2 {
+    color: var(--primary);
+}
+
+.home-page .banner p {
+    color: var(--text-secondary);
+}
+
+.home-page .banner .btn {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--surface);
+}
+
+/* Page banners share one secondary surface and a consistent heading hierarchy. */
+.catalog-page .catalog-top,
+.provinces-page .province-top,
+.stores-page .store-top,
+.detail-page .detail-top {
+    color: var(--text-primary);
+    background: var(--background);
+    border-top: 0;
+}
+
+.favorites-page .page-top,
+.cart-page .page-top,
+.admin-page .page-top {
+    background: var(--background);
+    border-top: 0;
+}
+
+.catalog-page .catalog-top h1,
+.provinces-page .province-top h1,
+.stores-page .store-top h1 {
+    color: var(--primary);
+}
+
+.catalog-page .catalog-top p,
+.provinces-page .province-top p,
+.stores-page .store-top p,
+.catalog-page .catalog-top .breadcrumbs,
+.provinces-page .province-top .breadcrumbs,
+.stores-page .store-top .breadcrumbs,
+.detail-page .detail-top .breadcrumbs {
+    color: var(--text-secondary);
+}
+
+.catalog-page .catalog-top .eyebrow,
+.provinces-page .province-top .eyebrow,
+.stores-page .store-top .eyebrow {
+    color: var(--primary);
+}
+
+.catalog-page .catalog-top:after,
+.provinces-page .province-top:after,
+.stores-page .store-top:after {
+    border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+}
+
+.catalog-page .catalog-category-chip.is-active,
+.catalog-page .catalog-category-chip:hover {
+    border-color: var(--gold);
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.catalog-page .clear-filters:hover {
+    color: var(--primary);
+}
+
+.catalog-page .catalog-layout,
+.stores-page .store-directory,
+.favorites-page .listing-layout,
+.cart-page .cart-layout {
+    background-color: var(--background);
+}
+
+.favorites-page .page-top,
+.cart-page .page-top,
+.admin-page .page-top {
+    border-bottom: 1px solid var(--border);
+}
+
+.catalog-page .filter-panel,
+.admin-page .admin-side {
+    background: var(--section-background);
+}
+
+.catalog-page .listing-toolbar,
+.catalog-page .product-card,
+.stores-page .store-card,
+.favorites-page .empty-results {
+    background-color: var(--surface);
+}
+
+.provinces-page .province-explorer {
+    background: var(--background);
+}
+
+.provinces-page .province-list-section {
+    background: var(--primary-soft);
+}
+
+.provinces-page .region-card:after {
+    background: linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--primary) 94%, transparent) 0%,
+        color-mix(in srgb, var(--primary) 48%, transparent) 52%,
+        transparent 100%
+    );
+}
+
+.provinces-page .region-card small {
+    color: var(--surface);
+}
+
+.detail-page .detail-top .breadcrumbs a {
+    color: var(--primary);
+}
+
+.detail-page .detail-stars {
+    color: var(--gold-ink);
+}
+
+.detail-page .detail-price-row {
+    border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+    background: color-mix(in srgb, var(--gold) 12%, var(--surface));
+}
+
+.detail-page #add-detail,
+.detail-page #add-detail:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--surface);
+}
+
+.detail-page #add-detail:hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+}
+
+.admin-page .admin-shell,
+.admin-page .admin-main,
+.admin-page .admin-products-section,
+.admin-page .admin-data-section {
+    background-color: var(--surface);
+}
+
+.admin-page .admin-side a:hover,
+.admin-page .admin-side a.is-active {
+    background: var(--primary);
+    color: var(--surface);
+}
+
+.admin-page .admin-overview-card,
+.admin-page .admin-stat-card,
+.admin-page .stat {
+    border-color: var(--border);
+    background: var(--surface);
+}
+
+.admin-page .stat-mark {
+    background: var(--primary-soft);
+    color: var(--primary-light);
+}
+
+.admin-products-section th {
+    background: var(--section-background);
+    color: var(--primary);
+}
+
+.admin-products-section .admin-category-pill {
+    border-color: var(--sand);
+    background: var(--sand);
+    color: var(--primary);
+}
+
+.admin-page .admin-main h2,
+.admin-page .admin-overview-card h3 {
+    color: var(--primary);
+}
+
+.admin-products-section .admin-status {
+    color: var(--success);
+}
+
+.admin-products-section .admin-status::before {
+    background: var(--success);
+}
+
+.favorites-page .empty-results .empty-icon {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.cart-item .remove {
+    border-color: var(--danger);
+    background: var(--surface);
+    color: var(--danger);
+}
+
+.cart-item .remove:hover {
+    border-color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+    color: var(--danger);
+}
+
+.add:hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+}
+
+.notice.success {
+    border-color: var(--success);
+    background: var(--primary-soft);
+    color: var(--success);
+}
+
+.notice.error {
+    border-color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+    color: var(--danger);
+}
+
+.section-head h2,
+.province-list-heading h2 {
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+    color: var(--primary);
+}
+
+.admin-page .admin-intro,
+.admin-page .admin-section-heading p,
+.admin-page .admin-section-heading > div > p,
+.admin-page .stat small,
+.admin-page .data-info-card small,
+.admin-page .stat em {
+    color: var(--text-secondary);
+}
+
+.admin-page tbody tr:hover {
+    background: var(--section-background);
+}
+
+.stores-page .store-local-badge {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--primary);
+}
+
+.catalog-page .filter-option input,
+.filter-option input {
+    accent-color: var(--primary);
+}
+
+@media (max-width: 700px) {
+    body {
+        background-attachment: scroll;
+        background-size: 100% 760px, 100% 760px;
+    }
+}
+
+/* Remove the announcement strip above the site navbar. */
+body .topbar {
+    display: none !important
+}
+
+/* Remove decorative circles from page headers. */
+body .page-top::after,
+body .catalog-page .catalog-top::after,
+body .provinces-page .province-top::after,
+body .stores-page .store-top::after {
+    display: none !important;
+    content: none !important;
+}
+
+
+/* Brand header and navigation system */
+body .header {
+    background: var(--primary);
+    border-bottom: 1px solid color-mix(in srgb, var(--surface) 14%, transparent);
+    box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.16);
+}
+
+body .header .headrow {
+    gap: clamp(12px, 2vw, 26px);
+}
+
+body .header .logo {
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid color-mix(in srgb, var(--gold) 42%, transparent);
+    border-radius: 12px;
+    background: var(--background);
+    box-shadow: 0 3px 12px rgba(var(--shadow-rgb), 0.12);
+}
+
+body .header .logo:hover {
+    transform: translateY(-1px);
+    border-color: var(--gold);
+}
+
+body .header form.searchbox {
+    min-width: 180px;
+    border-color: color-mix(in srgb, var(--surface) 72%, var(--border));
+    background: var(--surface);
+    box-shadow: 0 2px 10px rgba(var(--shadow-rgb), 0.08);
+}
+
+body .header form.searchbox:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 24%, transparent);
+}
+
+body .header form.searchbox > .search-icon {
+    color: var(--primary);
+}
+
+body .header form.searchbox input {
+    color: var(--text-primary);
+}
+
+body .header form.searchbox input::placeholder {
+    color: var(--text-muted);
+}
+
+body .header .headrow form.searchbox > button {
+    border-color: var(--gold) !important;
+    background: var(--gold) !important;
+    color: var(--primary-hover) !important;
+    box-shadow: none;
+    transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+body .header .headrow form.searchbox > button:hover {
+    border-color: var(--sand) !important;
+    background: var(--sand) !important;
+    filter: none;
+}
+
+body .header .headrow form.searchbox > button:active {
+    transform: translateY(1px);
+}
+
+body .header .action-link {
+    border-color: color-mix(in srgb, var(--surface) 22%, transparent);
+    background: transparent;
+    color: var(--surface);
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+body .header .action-icon,
+body .header .action-label small,
+body .header .action-label b {
+    color: var(--surface);
+}
+
+body .header .action-link:hover,
+body .header .action-link:focus-visible {
+    border-color: color-mix(in srgb, var(--gold) 68%, transparent);
+    background: color-mix(in srgb, var(--surface) 9%, transparent);
+    color: var(--gold);
+}
+
+body .header .action-link:hover .action-icon,
+body .header .action-link:focus-visible .action-icon {
+    color: var(--gold);
+}
+
+body .header .action-label .count {
+    display: inline-flex;
+    min-width: 16px;
+    height: 16px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--surface);
+    line-height: 1;
+}
+
+body .header .nav {
+    border-top: 1px solid color-mix(in srgb, var(--surface) 12%, transparent);
+    background: var(--primary-hover);
+}
+
+@media (min-width: 992px) {
+    body .header .nav .container {
+        gap: clamp(12px, 1.2vw, 20px);
+    }
+
+    body .header .nav a {
+        padding-inline: clamp(18px, 1.5vw, 24px);
+    }
+}
+
+body .header .nav a {
+    color: color-mix(in srgb, var(--surface) 92%, transparent);
+    transition: color .2s ease, background-color .2s ease;
+}
+
+body .header .nav a:hover,
+body .header .nav a.active {
+    background: color-mix(in srgb, var(--surface) 7%, transparent);
+    color: var(--gold);
+}
+
+body .header .nav a.active::after {
+    height: 2px;
+    background: var(--gold);
+}
+
+body .header a:focus-visible,
+body .header button:focus-visible {
+    outline-color: var(--gold);
+}
+
+@media (max-width: 850px) {
+    body .header .headrow {
+        row-gap: 12px;
+    }
+
+    body .header .nav .container {
+        justify-content: flex-start;
+        gap: 8px;
+        scrollbar-width: none;
+    }
+
+    body .header .nav .container::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    body .header .headrow {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        row-gap: 10px;
+    }
+
+    body .header .logo {
+        gap: 7px;
+        padding: 5px 7px;
+        border-radius: 10px;
+    }
+
+    body .header .logo-mark {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+    }
+
+    body .header .logo-wordmark {
+        flex-basis: 118px;
+        width: 118px;
+    }
+
+    body .header .head-actions {
+        gap: 5px;
+    }
+
+    body .header .action-link {
+        box-sizing: border-box;
+        width: 38px;
+        min-width: 38px;
+        justify-content: center;
+        padding: 6px;
+    }
+
+    body .header .nav .container {
+        gap: 4px;
+    }
+
+    body .header .nav a {
+        padding: 8px 10px;
+        white-space: nowrap;
+    }
+}
+
+/* Softer header details */
+body .header .logo {
+    gap: 7px;
+    padding: 4px 8px;
+    border: 1px solid color-mix(in srgb, var(--primary) 8%, transparent);
+    border-radius: 9px;
+    box-shadow: none;
+}
+
+body .header .logo-mark {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+}
+
+body .header .logo-wordmark {
+    flex-basis: 128px;
+    width: 128px;
+}
+
+body .header .action-link {
+    min-width: 88px;
+    gap: 7px;
+    padding: 6px 9px;
+    border-color: transparent;
+    border-radius: 9px;
+}
+
+body .header .action-label small {
+    color: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+
+body .header .action-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+body .header .action-link:hover,
+body .header .action-link:focus-visible {
+    border-color: color-mix(in srgb, var(--surface) 16%, transparent);
+    background: color-mix(in srgb, var(--surface) 7%, transparent);
+}
+
+body .header form.searchbox {
+    height: 42px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-radius: 11px;
+    box-shadow: 0 1px 5px rgba(var(--shadow-rgb), 0.06);
+}
+
+body .header .headrow form.searchbox > button {
+    height: 34px !important;
+    border-radius: 8px !important;
+}
+
+@media (max-width: 600px) {
+    body .header .logo {
+        gap: 6px;
+        padding: 4px 6px;
+        border-radius: 8px;
+    }
+
+    body .header .logo-mark {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    body .header .logo-wordmark {
+        flex-basis: 114px;
+        width: 114px;
+    }
+}
+
+/* Integrate the original logo artwork with the dark brand header. */
+body .header .logo {
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body .header .logo:hover {
+    border-color: transparent;
+    background: transparent;
+}
+
+body .header .logo-mark {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+}
+
+body .header .logo-wordmark {
+    flex-basis: 148px;
+    width: 148px;
+    filter: none;
+}
+
+@media (max-width: 600px) {
+    body .header .logo {
+        gap: 6px;
+        padding: 0;
+        border: 0;
+    }
+
+    body .header .logo-mark {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    body .header .logo-wordmark {
+        flex-basis: 114px;
+        width: 114px;
+    }
+}
+
+/* Account controls are shared by every existing site header. */
+body .header .account-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--surface);
+}
+
+body .header .account-signin,
+body .header .account-register {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid color-mix(in srgb, var(--surface) 24%, transparent);
+    border-radius: 9px;
+    color: var(--surface);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body .header .account-register {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--primary-hover);
+}
+
+body .header .account-signin:hover {
+    background: color-mix(in srgb, var(--surface) 9%, transparent);
+}
+
+body .header .account-register:hover {
+    background: var(--sand);
+}
+
+body .header .account-dropdown {
+    position: relative;
+}
+
+body .header .account-dropdown summary {
+    display: flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 9px 3px 4px;
+    border: 1px solid color-mix(in srgb, var(--surface) 22%, transparent);
+    border-radius: 10px;
+    cursor: pointer;
+    list-style: none;
+}
+
+body .header .account-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+body .header .account-avatar {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--primary-hover);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+body .header .account-identity {
+    display: grid;
+    max-width: 112px;
+    gap: 2px;
+}
+
+body .header .account-identity small {
+    color: color-mix(in srgb, var(--surface) 70%, transparent);
+    font-size: 0.6875rem;
+}
+
+body .header .account-identity b {
+    overflow: hidden;
+    color: var(--surface);
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body .header .account-panel {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 9px);
+    right: 0;
+    display: grid;
+    width: 210px;
+    padding: 7px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 14px 32px rgba(var(--shadow-rgb), .18);
+}
+
+body .header .account-panel a,
+body .header .account-panel button {
+    padding: 10px 11px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    text-decoration: none;
+}
+
+body .header .account-panel a:hover,
+body .header .account-panel button:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+body .header .account-panel button {
+    border-top: 1px solid var(--border);
+    color: var(--danger);
+}
+
+@media (max-width: 600px) {
+    body .header .account-label,
+    body .header .admin-action {
+        display: none;
+    }
+
+    body .header .account-identity {
+        display: none;
+    }
+
+    body .header .account-signin {
+        min-height: 36px;
+        padding: 0 8px;
+        font-size: 0.75rem;
+    }
+
+    body .header .account-register {
+        display: none;
+    }
+}
+
+/* Keep the two public account actions the same size. */
+body .header .account-signin,
+body .header .account-register {
+    box-sizing: border-box;
+    width: 92px;
+    flex: 0 0 92px;
+    padding-inline: 6px;
+    white-space: nowrap;
+}
+
+/* Center the cart quantity badge precisely within its circular background. */
+body .header .action-label b {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    line-height: 1.2;
+}
+
+body .header .action-label .cart-count {
+    box-sizing: border-box;
+    display: inline-grid;
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    place-items: center;
+    padding: 0 3px;
+    line-height: 1;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Lightweight local scroll-reveal effects; no external animation library required. */
+html.aos-local [data-aos] {
+    opacity: 0;
+}
+
+html.aos-local [data-aos].aos-visible {
+    opacity: 1;
+    transition: opacity 340ms ease-out var(--reveal-delay, 0ms), translate 340ms ease-out var(--reveal-delay, 0ms);
+    translate: 0 0;
+}
+
+[data-aos="fade-up"] {
+    translate: 0 18px;
+}
+
+[data-aos="fade-left"] {
+    translate: 18px 0;
+}
+
+[data-aos="fade-right"] {
+    translate: -18px 0;
+}
+/* Catalog sorting control: replace the browser's orange focus ring with the brand green. */
+.catalog-page .sort-control select:focus,
+.catalog-page .sort-control select:focus-visible {
+    outline: none !important;
+    outline-offset: 0;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.catalog-page .sort-control select option {
+    padding: 8px 12px;
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+.catalog-page .sort-control select option:checked {
+    background: var(--primary);
+    color: var(--surface);
+}
+
+
+/* Seller product filters: use a quiet green focus state instead of the orange browser ring. */
+body.admin-page .admin-table-controls input[type="search"]:focus,
+body.admin-page .admin-table-controls input[type="search"]:focus-visible,
+body.admin-page .admin-table-controls select:focus,
+body.admin-page .admin-table-controls select:focus-visible {
+    outline: none !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 16%, transparent) !important;
+}
+
+
+body .header .account-avatar-store {
+    background: var(--gold);
+    color: var(--primary-hover);
+}
+
+body .header .account-avatar-store svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* Responsive layout hardening shared by every page. */
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+body,
+#page-content,
+main,
+.container,
+.admin-main,
+.auth-card,
+.product-card,
+.store-card,
+.province-card {
+    min-width: 0;
+}
+
+@media (max-width: 991px) {
+    body .header .headrow {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    body .header .logo {
+        min-width: 0;
+    }
+
+    body .header .headrow > .searchbox {
+        order: 3;
+        flex: 1 0 100%;
+        width: 100%;
+        min-width: 0;
+    }
+
+    body .header .nav .container {
+        min-height: 44px;
+    }
+
+    .admin-page .admin-section-heading,
+    .admin-page .data-info-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    body .header .headrow {
+        column-gap: 8px;
+        row-gap: 10px;
+    }
+
+    body .header .head-actions {
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+
+    body .header .action-link {
+        min-height: 40px;
+    }
+
+    body .header .nav .container {
+        height: auto;
+        min-height: 44px;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 4px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-top: 3px;
+        padding-bottom: 3px;
+        overscroll-behavior-inline: contain;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body .header .nav a {
+        display: flex;
+        min-height: 38px;
+        flex: 0 0 auto;
+        align-items: center;
+        padding-right: 11px;
+        padding-left: 11px;
+        scroll-snap-align: start;
+        white-space: nowrap;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-card,
+    .product-info,
+    .product-info h3,
+    .store-card,
+    .store-card h3 {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .product-info .add,
+    .product-info .btn,
+    .filter-toggle,
+    .qty button,
+    .cart-item .remove {
+        min-height: 40px;
+    }
+
+    .admin-page .admin-main {
+        padding: 18px 12px;
+    }
+
+    .admin-page .admin-products-section .table-wrap,
+    .admin-page .admin-data-section .table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+    }
+
+    .admin-page .data-info-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cart-page .cart-item {
+        grid-template-columns: 56px minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+    }
+
+    .cart-page .cart-item .cart-product-image {
+        width: 56px;
+        height: 56px;
+        grid-row: span 2;
+    }
+
+    .cart-page .cart-item > div:nth-child(2) {
+        min-width: 0;
+    }
+
+    .cart-page .cart-item > div:last-child {
+        grid-column: 2;
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .account-page-heading h1 {
+        font-size: clamp(27px, 8vw, 36px);
+        overflow-wrap: anywhere;
+    }
+}
+/* Mobile navigation drawer and hamburger trigger. */
+.mobile-menu,
+.mobile-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    body .header .headrow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 42px;
+        grid-template-rows: auto auto;
+        align-items: center;
+        column-gap: 10px;
+        row-gap: 9px;
+    }
+
+    body .header .headrow > .logo {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    body .header .head-actions {
+        display: none !important;
+    }
+
+    body .header .headrow > .searchbox {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        order: 0;
+        width: 100%;
+        min-width: 0;
+    }
+
+    body .header .mobile-menu-toggle {
+        box-sizing: border-box;
+        display: flex;
+        width: 42px;
+        height: 42px;
+        grid-column: 2;
+        grid-row: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 0;
+        border: 1px solid color-mix(in srgb, var(--surface) 28%, transparent);
+        border-radius: 11px;
+        background: color-mix(in srgb, var(--surface) 8%, transparent);
+        color: var(--surface);
+        cursor: pointer;
+    }
+
+    body .header .mobile-menu-toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform .18s ease, opacity .18s ease;
+    }
+
+    body .header .mobile-menu-toggle.is-open span:first-child {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    body .header .mobile-menu-toggle.is-open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    body .header .mobile-menu-toggle.is-open span:last-child {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    body .header > .nav {
+        display: none !important;
+    }
+
+    body .header .mobile-menu[hidden] {
+        display: none !important;
+    }
+
+    body .header .mobile-menu:not([hidden]) {
+        position: absolute;
+        z-index: 40;
+        top: calc(100% + 8px);
+        right: 14px;
+        left: 14px;
+        display: grid;
+        max-height: min(72vh, 600px);
+        max-height: min(600px, calc(100dvh - 100% - 20px));
+        gap: 9px;
+        overflow-y: auto;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: 0 18px 42px rgba(var(--shadow-rgb), .22);
+        overscroll-behavior: contain;
+    }
+
+    body .header .mobile-menu-heading {
+        margin: 2px 0 0;
+        color: var(--text-secondary);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    body .header .mobile-menu-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    body .header .mobile-menu .action-link {
+        box-sizing: border-box;
+        display: flex !important;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        min-height: 54px;
+        height: auto;
+        flex: initial;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 9px;
+        padding: 9px 10px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--background);
+        color: var(--primary);
+    }
+
+    body .header .mobile-menu .action-icon,
+    body .header .mobile-menu .action-label,
+    body .header .mobile-menu .action-label small,
+    body .header .mobile-menu .action-label b {
+        color: var(--primary);
+    }
+
+    body .header .mobile-menu .action-label {
+        display: grid !important;
+        gap: 2px;
+    }
+
+    body .header .mobile-menu .admin-action,
+    body .header .mobile-menu .account-register {
+        display: flex !important;
+    }
+
+    body .header .mobile-menu .account-area {
+        display: flex;
+        width: auto;
+        height: auto;
+        grid-column: 1 / -1;
+        flex: initial;
+        gap: 7px;
+    }
+
+    body .header .mobile-menu .account-dropdown {
+        width: 100%;
+        height: auto;
+        flex: initial;
+    }
+
+    body .header .mobile-menu .account-dropdown > summary {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        min-height: 52px;
+        height: auto;
+        justify-content: flex-start;
+        gap: 9px;
+        padding: 8px 10px;
+        border-color: var(--border);
+        background: var(--background);
+    }
+
+    body .header .mobile-menu .account-panel {
+        position: static;
+        width: 100%;
+        margin-top: 6px;
+        box-shadow: none;
+    }
+
+    body .header .mobile-menu .account-avatar {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+    }
+
+    body .header .mobile-menu .account-identity {
+        min-width: 0;
+        display: grid !important;
+        max-width: 100%;
+    }
+
+    body .header .mobile-menu .account-identity small,
+    body .header .mobile-menu .account-identity b {
+        color: var(--primary);
+    }
+
+    body .header .mobile-menu .account-signin,
+    body .header .mobile-menu .account-register {
+        box-sizing: border-box;
+        display: inline-flex !important;
+        min-width: 0;
+        min-height: 44px;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        padding: 0 8px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+    }
+
+    body .header .mobile-menu .account-signin {
+        border: 1px solid var(--primary);
+        background: var(--primary);
+        color: var(--surface);
+    }
+
+    body .header .mobile-menu .account-register {
+        border: 1px solid var(--gold);
+        background: var(--gold);
+        color: var(--primary-hover);
+    }
+
+    body .header .mobile-menu .mobile-menu-nav .container {
+        display: grid;
+        width: 100%;
+        min-height: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        padding: 0;
+    }
+
+    body .header .mobile-menu-nav a {
+        display: flex;
+        min-height: 42px;
+        align-items: center;
+        padding: 9px 10px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--surface);
+        color: var(--primary);
+        font-size: 0.8125rem;
+        line-height: 1.35;
+    }
+
+    body .header .mobile-menu-nav a.active {
+        border-color: color-mix(in srgb, var(--primary) 25%, var(--border));
+        background: var(--primary-soft);
+        color: var(--primary);
+    }
+}
+/* Reserve the account control space before its client-side content is rendered. */
+@media (min-width: 768px) {
+    body .header .head-actions {
+        --account-button-width: clamp(92px, 9vw, 104px);
+        --account-actions-width: calc(2 * var(--account-button-width) + 7px);
+    }
+
+    body .header .head-actions :is(.account-signin, .account-register) {
+        width: var(--account-button-width);
+        flex-basis: var(--account-button-width);
+        min-height: 44px;
+        font-size: 0.875rem;
+    }
+
+    body .header .head-actions:not(:has(.account-area))::after {
+        content: "";
+        display: block;
+        height: 44px;
+        flex: 0 0 var(--account-actions-width);
+        visibility: hidden;
+    }
+
+    body .header .head-actions > .account-area {
+        box-sizing: border-box;
+        min-width: 0;
+        flex: 0 0 var(--account-actions-width);
+        justify-content: flex-end;
+    }
+}

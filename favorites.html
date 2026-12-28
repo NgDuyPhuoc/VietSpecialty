@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sản phẩm yêu thích | VietSpecialty</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/favorites.css">
+    <link rel="stylesheet" href="assets/css/common.css">
+</head>
+
+<body class="favorites-page">
+    <header class="header">
+        <div class="container headrow">
+            <a class="logo" href="index.html">
+                <span class="logo-mark" aria-hidden="true"><img src="assets/images/vietspecialty-mark-v6.svg"
+                        alt=""></span>
+                <img class="logo-wordmark" src="assets/images/vietspecialty-wordmark.svg"
+                    alt="VietSpecialty — Hương vị quê nhà">
+            </a>
+            <form class="searchbox" id="search-form">
+                <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
+                        <circle cx="10.8" cy="10.8" r="6.3"></circle>
+                        <path d="m15.5 15.5 4.2 4.2"></path>
+                    </svg></span>
+                <input type="search" name="q" placeholder="Tìm đặc sản, tỉnh thành, cửa hàng..."
+                    aria-label="Tìm sản phẩm, tỉnh thành hoặc cửa hàng">
+                <button>Tìm kiếm</button>
+            </form>
+            <div class="head-actions">
+                <a class="action-link favorite-action" href="favorites.html" aria-label="Sản phẩm yêu thích"><span
+                        class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                        </svg></span><span class="action-label"><small>Yêu thích</small><b>Đã lưu</b></span></a><a
+                    class="action-link" href="cart.html" aria-label="Giỏ hàng"><span class="action-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1" />
+                            <circle cx="20" cy="21" r="1" />
+                            <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.7L23 6H6" />
+                        </svg></span><span class="action-label"><small>Giỏ hàng</small><b><span
+                                class="count cart-count">0</span> món</b></span></a>
+                <a class="action-link admin-action" href="admin.html" title="Quản lý gian hàng"><span
+                        class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m3 7 1.5-4h15L21 7" />
+                            <path d="M4 7v14h16V7" />
+                            <path d="M2.5 7a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+                            <path d="M9 21v-7h6v7" />
+                        </svg></span><span class="action-label"><small>Không gian</small><b>Gian hàng</b></span></a>
+            </div>
+        </div>
+        <nav class="nav">
+            <div class="container">
+                <a href="index.html">Trang chủ</a>
+                <a href="products.html">Tất cả đặc sản</a>
+                <a href="provinces.html">Đặc sản vùng miền</a>
+                <a href="stores.html">Cửa hàng uy tín</a>
+            </div>
+        </nav>
+    </header>
+    <main id="page-content">
+    </main>
+    <template id="page-template">
+        <section class="page-top">
+            <div class="container">
+                <div class="breadcrumbs">
+                    <a href="index.html">Trang chủ</a> / Sản phẩm yêu thích
+                </div>
+                <h1 id="listing-title">Tất cả đặc sản</h1>
+                <p>Những món đặc sản bạn đã lưu để xem lại sau.</p>
+            </div>
+        </section>
+        <div class="container listing-layout">
+            <form class="filter-panel" id="filter-form">
+                <h3>Bộ lọc sản phẩm</h3>
+                <div class="filter-group">
+                    <b>Danh mục</b>
+                    <div id="category-filters">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <b>Tỉnh thành</b>
+                    <div id="province-filters">
+                    </div>
+                </div>
+                <div class="filter-group price-filter">
+                    <b>Khoảng giá</b>
+                    <div class="price-inputs">
+                        <label><span>Từ</span><input type="number" id="min-price" min="0" step="1000"
+                                placeholder="0"></label>
+                        <label><span>Đến</span><input type="number" id="max-price" min="0" step="1000"
+                                placeholder="Không giới hạn"></label>
+                    </div>
+                </div>
+                <button class="btn filter-apply" type="submit">Áp dụng bộ lọc</button>
+                <a class="clear-filters" href="products.html">Xóa tất cả bộ lọc</a>
+            </form>
+            <div>
+                <div class="listing-toolbar">
+                    <div><strong id="result-count"></strong>
+                        <div id="active-filters" class="active-filters"></div>
+                    </div>
+                    <select id="sort-select" aria-label="Sắp xếp sản phẩm">
+                        <option value="">Sắp xếp: Mặc định</option>
+                        <option value="popular">Phổ biến</option>
+                        <option value="rating">Đánh giá cao</option>
+                        <option value="newest">Mới nhất</option>
+                        <option value="price-asc">Giá thấp đến cao</option>
+                        <option value="price-desc">Giá cao đến thấp</option>
+                    </select>
+                </div>
+                <div id="products" class="product-grid">
+                </div>
+                <div id="empty-results" class="empty empty-results" hidden>
+                    <span class="empty-icon">⌕</span>
+                    <h2>Chưa tìm thấy sản phẩm phù hợp</h2>
+                    <p>Thử bỏ bớt bộ lọc hoặc tìm bằng từ khóa khác nhé.</p>
+                    <a class="btn" href="products.html">Xóa bộ lọc</a>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template id="filter-option-template">
+        <label class="filter-option"><input type="checkbox"><span></span><small></small></label>
+    </template>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="logo" href="index.html">
+                        <span class="logo-mark" aria-hidden="true"><img src="assets/images/vietspecialty-mark-v6.svg"
+                                alt=""></span>
+                        <img class="logo-wordmark" src="assets/images/vietspecialty-wordmark.svg"
+                            alt="VietSpecialty — Hương vị quê nhà">
+                    </a>
+                    <p>Khám phá đặc sản ba miền và tìm mua những món quà quê từ các cửa hàng địa phương.</p>
+                </div>
+                <nav class="footer-links" aria-label="Khám phá website">
+                    <h4>Liên kết</h4>
+                    <a href="index.html">Trang chủ</a>
+                    <a href="products.html">Tất cả đặc sản</a>
+                    <a href="provinces.html">Đặc sản vùng miền</a>
+                    <a href="stores.html">Cửa hàng uy tín</a>
+                </nav>
+                <div>
+                    <h4>Thông tin sinh viên</h4>
+                    <div class="footer-student">
+                        <p><strong>Họ tên:</strong> Nguyễn Duy Phước</p>
+                        <p><strong>MSSV:</strong> 110124151</p>
+                        <p><strong>Mã lớp:</strong> DA24TTD</p>
+                        <p><strong>Email:</strong> <a href="mailto:110124151@st.tvu.edu.vn">110124151@st.tvu.edu.vn</a></p>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-project">© 2026 VietSpecialty · Đề tài: Lập trình front-end cho sàn thương mại đặc sản Việt Nam dựa trên mô hình dữ liệu Client-side và ES6 Modules</p>
+        </div>
+    </footer>
+    <div id="toast" class="toast">
+    </div>
+    <template id="product-card-template">
+        <article class="product-card">
+            <div class="product-img">
+                <a class="product-link">
+                    <img loading="lazy">
+                </a>
+                <span class="tag">
+                </span>
+                <button class="heart" aria-label="Yêu thích">♡</button>
+            </div>
+            <div class="product-info">
+                <div class="product-location">
+                </div>
+                <h3>
+                    <a class="product-link product-name">
+                    </a>
+                </h3>
+                <div class="rating">★★★★★ <span class="rating-text">
+                    </span>
+                </div>
+                <div class="product-bottom">
+                    <div>
+                        <div class="price">
+                        </div>
+                        <small class="old-price">
+                        </small>
+                    </div>
+                    <button class="add" aria-label="Thêm vào giỏ">＋</button>
+                </div>
+            </div>
+        </article>
+    </template>
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+
+</html>

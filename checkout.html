@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Thông tin đặt hàng | VietSpecialty</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body class="auth-page checkout-page">
+    <header class="header">
+        <div class="container headrow">
+            <a class="logo" href="index.html" aria-label="VietSpecialty - Trang chủ">
+                <span class="logo-mark" aria-hidden="true"><img src="assets/images/vietspecialty-mark-v6.svg" alt=""></span>
+                <img class="logo-wordmark" src="assets/images/vietspecialty-wordmark.svg" alt="VietSpecialty">
+            </a>
+            <form class="searchbox" id="search-form">
+                <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg></span>
+                <input type="search" name="q" placeholder="Tìm đặc sản, tỉnh thành, cửa hàng..." aria-label="Tìm sản phẩm, tỉnh thành hoặc cửa hàng">
+                <button type="submit">Tìm kiếm</button>
+            </form>
+            <div class="head-actions">
+                <a class="action-link favorite-action" href="favorites.html" aria-label="Sản phẩm yêu thích">
+                    <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
+                    <span class="action-label"><small>Yêu thích</small><b>Đã lưu</b></span>
+                </a>
+                <a class="action-link cart-action" href="cart.html" aria-label="Giỏ hàng">
+                    <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.7L23 6H6"/></svg></span>
+                    <span class="action-label"><small>Giỏ hàng</small><b><span class="count cart-count">0</span> món</b></span>
+                </a>
+                <a class="action-link admin-action" href="admin.html" title="Quản lý gian hàng" aria-label="Không gian gian hàng">
+                    <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 1.5-4h15L21 7"/><path d="M4 7v14h16V7"/><path d="M2.5 7a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M9 21v-7h6v7"/></svg></span>
+                    <span class="action-label"><small>Không gian</small><b>Gian hàng</b></span>
+                </a>
+            </div>
+        </div>
+        <nav class="nav" aria-label="Điều hướng chính"><div class="container"><a href="index.html">Trang chủ</a><a href="products.html">Tất cả đặc sản</a><a href="provinces.html">Đặc sản vùng miền</a><a href="stores.html">Cửa hàng uy tín</a></div></nav>
+    </header>
+    <main class="container checkout-main">
+        <div class="account-page-heading"><span class="auth-eyebrow">HOÀN TẤT ĐƠN HÀNG</span><h1>Thông tin nhận hàng</h1><p>Vui lòng kiểm tra sản phẩm và địa chỉ trước khi xác nhận.</p></div>
+        <div id="checkout-empty" class="auth-card checkout-empty" hidden><h2>Giỏ hàng đang trống</h2><p>Thêm món ngon vào giỏ trước khi đặt hàng.</p><a class="auth-submit auth-submit-link" href="products.html">Khám phá đặc sản</a></div>
+        <div class="checkout-grid">
+            <form id="checkout-form" class="auth-card">
+                <h2>Người nhận</h2>
+                <label>Họ và tên<input name="fullName" type="text" autocomplete="name" required maxlength="80"></label>
+                <div class="checkout-fields-two">
+                    <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" required pattern="(?:0[0-9]{9}|\+?84[0-9]{9})" title="Nhập số điện thoại Việt Nam gồm 10 số hoặc đầu +84"></label>
+                    <label>Email<input name="email" type="email" autocomplete="email" disabled></label>
+                </div>
+                <label>Địa chỉ nhận hàng<input name="address" type="text" autocomplete="street-address" placeholder="Số nhà, tên đường, xã/phường" required maxlength="180"></label>
+                <label>Tỉnh / thành phố<input name="province" type="text" autocomplete="address-level1" placeholder="Ví dụ: Thành phố Hồ Chí Minh" required maxlength="100"></label>
+                <div class="payment-choice"><b>Phương thức thanh toán</b><span>Thanh toán khi nhận hàng (COD)</span><small>Bản demo hiện hỗ trợ thanh toán khi nhận hàng.</small></div>
+                <p id="checkout-message" class="auth-message" role="status" aria-live="polite"></p>
+                <button class="auth-submit" type="submit">Xác nhận đặt hàng</button>
+                <p class="auth-legal">Đơn hàng được lưu trên thiết bị này để trình diễn. Chưa có thanh toán hoặc xử lý vận chuyển thực tế.</p>
+            </form>
+            <aside class="auth-card checkout-summary">
+                <h2>Đơn hàng của bạn</h2>
+                <div id="checkout-lines"></div>
+                <dl><div><dt>Tạm tính</dt><dd id="checkout-subtotal"></dd></div><div><dt>Phí giao hàng</dt><dd id="checkout-shipping"></dd></div><div class="checkout-total"><dt>Tổng cộng</dt><dd id="checkout-total"></dd></div></dl>
+            </aside>
+        </div>
+        <section id="checkout-success" class="auth-card checkout-success" hidden><span class="success-mark">✓</span><span class="auth-eyebrow">ĐẶT HÀNG THÀNH CÔNG</span><h2>Cảm ơn bạn đã chọn đặc sản Việt.</h2><p>Mã đơn hàng của bạn: <b id="order-number"></b></p><p>Đơn hàng đã được lưu trong lịch sử tài khoản ở trình duyệt này.</p><div class="account-shortcuts"><a href="account.html#orders">Xem đơn hàng →</a><a href="products.html">Tiếp tục khám phá →</a></div></section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="logo" href="index.html">
+                        <span class="logo-mark" aria-hidden="true"><img src="assets/images/vietspecialty-mark-v6.svg"
+                                alt=""></span>
+                        <img class="logo-wordmark" src="assets/images/vietspecialty-wordmark.svg"
+                            alt="VietSpecialty — Hương vị quê nhà">
+                    </a>
+                    <p>Khám phá đặc sản ba miền và tìm mua những món quà quê từ các cửa hàng địa phương.</p>
+                </div>
+                <nav class="footer-links" aria-label="Khám phá website">
+                    <h4>Liên kết</h4>
+                    <a href="index.html">Trang chủ</a>
+                    <a href="products.html">Tất cả đặc sản</a>
+                    <a href="provinces.html">Đặc sản vùng miền</a>
+                    <a href="stores.html">Cửa hàng uy tín</a>
+                </nav>
+                <div>
+                    <h4>Thông tin sinh viên</h4>
+                    <div class="footer-student">
+                        <p><strong>Họ tên:</strong> Nguyễn Duy Phước</p>
+                        <p><strong>MSSV:</strong> 110124151</p>
+                        <p><strong>Mã lớp:</strong> DA24TTD</p>
+                        <p><strong>Email:</strong> <a href="mailto:110124151@st.tvu.edu.vn">110124151@st.tvu.edu.vn</a></p>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-project">© 2026 VietSpecialty · Đề tài: Lập trình front-end cho sàn thương mại đặc sản Việt Nam dựa trên mô hình dữ liệu Client-side và ES6 Modules</p>
+        </div>
+    </footer>
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

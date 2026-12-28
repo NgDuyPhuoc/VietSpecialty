@@ -1,0 +1,95 @@
+/* favorites styles */
+/* Favorites page: spacious layout and a centered, useful empty state. */
+.favorites-page .listing-layout {
+    display: block;
+    padding-top: 30px;
+    padding-bottom: 64px
+}
+
+.favorites-page .listing-toolbar {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 0 15px;
+    border:0;
+    border-bottom:1px solid var(--border);
+    border-radius:0;
+    background:transparent
+}
+
+.favorites-page #result-count {
+    font-size: 0.9375rem;
+    color:var(--primary)
+}
+
+.favorites-page #sort-select {
+    display: none !important
+}
+
+.favorites-page #products {
+    margin-top: 22px
+}
+
+.favorites-page .empty-results {
+    display: block;
+    width: min(100%, 680px);
+    min-height: 280px;
+    margin: 32px auto 20px;
+    padding: 48px 24px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--surface);
+    box-shadow: 0 10px 30px rgba(var(--shadow-rgb), 0.039);
+    text-align: center
+}
+
+.favorites-page .empty-results .empty-icon {
+    width: 60px;
+    height: 60px;
+    background:var(--background);
+    color:var(--danger);
+    font-size: 28px
+}
+
+.favorites-page .empty-results h2 {
+    margin: 0 0 9px;
+    color:var(--primary);
+    font: 600 24px "Segoe UI Variable", "Segoe UI", system-ui, Arial, sans-serif
+}
+
+.favorites-page .empty-results p {
+    margin: 0 auto 22px;
+    color:var(--primary);
+    font-size: 0.9375rem
+}
+
+.favorites-page .empty-results .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px
+}
+
+@media(max-width:600px) {
+    .favorites-page .listing-layout {
+        padding-top: 18px;
+        padding-bottom: 42px
+    }
+
+    .favorites-page .empty-results {
+        min-height: 240px;
+        margin: 22px auto 10px;
+        padding: 36px 18px
+    }
+
+    .favorites-page .empty-results h2 {
+        font-size: 21px
+    }
+}
+
+.favorites-page .empty-results[hidden] {
+    display: none !important
+}
+

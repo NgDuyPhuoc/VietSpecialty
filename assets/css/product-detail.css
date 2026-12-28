@@ -1,0 +1,513 @@
+/* product-detail styles */
+/* Product detail purchase experience */
+.detail-page .detail-top {
+    padding: 17px 0;
+    background:var(--background)
+}
+
+.detail-page .detail-top .breadcrumbs {
+    margin: 0;
+    color:var(--primary);
+    font-size: 0.8125rem
+}
+
+.detail-page .detail-top .breadcrumbs a {
+    color:var(--primary);
+    font-weight: 600
+}
+
+.detail-page .detail-layout {
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 48px);
+    margin-top: 24px;
+    margin-bottom: 18px;
+    padding: 24px;
+    border:1px solid var(--border);
+    border-radius:17px;
+    background:var(--surface);
+    box-shadow: 0 10px 34px rgba(var(--shadow-rgb), 0.043)
+}
+
+.detail-page .detail-image {
+    position: sticky;
+    top: 145px;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1 / .91;
+    border:1px solid var(--border);
+    border-radius:13px;
+    background:var(--background)
+}
+
+.detail-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover
+}
+
+.detail-page .detail-image-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    max-width: calc(100% - 30px);
+    padding: 7px 11px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--surface);
+    color:var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 3px 12px rgba(var(--shadow-rgb), 0.071);
+    backdrop-filter: blur(8px)
+}
+
+.detail-page .detail-copy {
+    min-width: 0;
+    padding: 8px 3px 5px
+}
+
+.detail-page .detail-location {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    margin-bottom: 13px;
+    padding: 5px 9px;
+    border-radius:7px;
+    background:var(--background);
+    color:var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600
+}
+
+.detail-page .detail-copy>.eyebrow {
+    display: block;
+    margin: 0 0 6px;
+    color:var(--danger);
+    font-size: 0.6875rem;
+    letter-spacing: 1.1px
+}
+
+.detail-page .detail-copy h1 {
+    margin: 0 0 11px;
+    color:var(--primary);
+    font-size: clamp(26px, 3vw, 35px);
+    letter-spacing: -.9px;
+    line-height: 1.25
+}
+
+.detail-page .detail-rating {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 17px;
+    color:var(--primary);
+    font-size: 0.75rem
+}
+
+.detail-page .detail-stars {
+    color:var(--danger);
+    font-size: 1rem;
+    letter-spacing: 1px
+}
+
+.detail-page .detail-rating>b {
+    color:var(--primary);
+    font-size: 0.8125rem
+}
+
+.detail-page .detail-sold {
+    padding-left: 8px;
+    border-left:1px solid var(--border);
+    color:var(--primary)
+}
+
+.detail-page .detail-price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 14px;
+    padding: 14px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--surface)
+}
+
+.detail-page .detail-copy .bigprice {
+    margin: 0;
+    color:var(--primary);
+    font-size: clamp(24px, 2.7vw, 31px);
+    font-weight: 800;
+    letter-spacing: -.5px
+}
+
+.detail-page #detail-old-price {
+    color:var(--primary);
+    font-size: 0.8125rem
+}
+
+.detail-page #detail-old-price[hidden],
+.detail-page #detail-discount[hidden] {
+    display: none !important
+}
+
+.detail-page .detail-discount {
+    padding: 4px 7px;
+    border-radius:5px;
+    background:var(--background);
+    color:var(--danger);
+    font-size: 0.6875rem;
+    font-weight: 700
+}
+
+.detail-page .detail-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 17px
+}
+
+.detail-page .meta-box {
+    min-width: 0;
+    padding: 11px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--surface)
+}
+
+.detail-page .meta-box small {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+    color:var(--primary);
+    font-size: 0.6875rem
+}
+
+.detail-page .meta-box small span {
+    color:var(--danger);
+    font-size: 0.875rem
+}
+
+.detail-page .meta-box>b,
+.detail-page .detail-store-link {
+    display: block;
+    overflow: hidden;
+    color:var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.detail-page .detail-store-link:hover {
+    color:var(--danger);
+    text-decoration: underline;
+    text-underline-offset: 3px
+}
+
+.detail-page .qty {
+    justify-content: flex-start;
+    gap: 13px;
+    margin: 0 0 16px;
+    color:var(--primary);
+    font-size: 0.8125rem
+}
+
+.detail-page .qty-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    overflow: hidden;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--surface)
+}
+
+.detail-page .qty-control button {
+    width: 35px;
+    height: 34px;
+    border:0;
+    border-radius:0;
+    background:var(--surface);
+    color:var(--primary);
+    font-size: 1.0625rem
+}
+
+.detail-page .qty-control button:hover {
+    background:var(--primary-soft);
+}
+
+.detail-page .qty-control b {
+    min-width: 34px;
+    color:var(--primary);
+    font-size: 0.8125rem;
+    text-align: center
+}
+
+.detail-page .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px
+}
+
+.detail-page .detail-actions .btn {
+    min-height: 44px;
+    justify-content: center;
+    border-radius:8px;
+    font-size: 0.8125rem
+}
+
+.detail-page #add-detail {
+    flex: 1 1 190px;
+    background:var(--danger)
+}
+
+.detail-page #add-detail:hover {
+    background:var(--danger)
+}
+
+.detail-page .detail-actions .btn-outline {
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--primary)
+}
+
+.detail-page .detail-actions .btn-outline:hover {
+    background:var(--primary-soft);
+}
+
+.detail-page .detail-related {
+    padding-top: 22px;
+    padding-bottom: 50px
+}
+
+.detail-page .detail-related .section-head {
+    margin-bottom: 17px
+}
+
+.detail-page .detail-related .section-head h2 {
+    margin: 0;
+    color:var(--primary);
+    font-size: 24px;
+    letter-spacing: -.5px
+}
+
+.detail-page .detail-related .product-grid {
+    gap: 14px
+}
+
+@media(max-width:850px) {
+    .detail-page .detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        margin-top: 18px;
+        padding: 18px
+    }
+
+    .detail-page .detail-image {
+        position: relative;
+        top: auto;
+        aspect-ratio: 1.35 / 1;
+        max-height: 470px
+    }
+
+    .detail-page .detail-copy {
+        padding: 0 2px 4px
+    }
+
+    .detail-page .detail-copy h1 {
+        font-size: 30px
+    }
+}
+
+@media(max-width:600px) {
+    .detail-page .detail-top {
+        padding: 13px 0
+    }
+
+    .detail-page .detail-layout {
+        gap: 17px;
+        margin-top: 12px;
+        padding: 11px;
+        border-radius:12px
+    }
+
+    .detail-page .detail-image {
+        aspect-ratio: 1 / .82;
+        border-radius:9px
+    }
+
+    .detail-page .detail-image-tag {
+        top: 10px;
+        left: 10px;
+        font-size: 0.6875rem
+    }
+
+    .detail-page .detail-copy {
+        padding: 2px 4px 5px
+    }
+
+    .detail-page .detail-location {
+        margin-bottom: 9px;
+        font-size: 0.6875rem
+    }
+
+    .detail-page .detail-copy h1 {
+        margin-bottom: 8px;
+        font-size: 25px
+    }
+
+    .detail-page .detail-rating {
+        margin-bottom: 12px
+    }
+
+    .detail-page .detail-price-row {
+        gap: 7px;
+        padding: 11px
+    }
+
+    .detail-page .detail-copy .bigprice {
+        font-size: 25px
+    }
+
+    .detail-page .detail-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        margin-bottom: 14px
+    }
+
+    .detail-page .meta-box {
+        padding: 9px
+    }
+
+    .detail-page .qty {
+        margin-bottom: 13px
+    }
+
+    .detail-page .detail-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px
+    }
+
+    .detail-page .detail-actions #add-detail {
+        grid-column: 1/-1
+    }
+
+    .detail-page .detail-actions .btn {
+        min-height: 42px;
+        padding: 0 10px;
+        font-size: 0.75rem
+    }
+
+    .detail-page .detail-related {
+        padding-top: 15px;
+        padding-bottom: 36px
+    }
+
+    .detail-page .detail-related .section-head h2 {
+        font-size: 21px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .detail-page .product-card {
+        transition: none
+    }
+}
+
+/* Extended product details below the purchase panel. */
+.detail-page .detail-information {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(230px, .7fr);
+    align-items: start;
+    gap: 34px;
+    margin-top: 24px;
+    padding: 28px 32px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.detail-page .detail-information-copy .eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--danger);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.detail-page .detail-information h2 {
+    margin: 0 0 12px;
+    color: var(--primary);
+    font-size: 23px;
+    letter-spacing: -.35px;
+}
+
+.detail-page #detail-full-description,
+.detail-page #detail-serving-suggestion {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.9;
+}
+
+.detail-page .detail-serving {
+    position: relative;
+    min-height: 100%;
+    padding: 20px 21px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
+}
+
+.detail-page .detail-serving-mark {
+    display: inline-grid;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 10px;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--gold);
+    font-size: 1.0625rem;
+}
+
+.detail-page .detail-serving h3 {
+    margin: 0 0 7px;
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+@media (max-width: 800px) {
+    .detail-page .detail-information {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .detail-page .detail-information {
+        gap: 15px;
+        margin-top: 16px;
+        padding: 20px 17px;
+        border-radius: 12px;
+    }
+
+    .detail-page .detail-information h2 {
+        font-size: 20px;
+    }
+
+    .detail-page #detail-full-description,
+    .detail-page #detail-serving-suggestion {
+        font-size: 0.875rem;
+    }
+
+    .detail-page .detail-serving {
+        padding: 16px;
+    }
+}

@@ -1,0 +1,630 @@
+/* regions styles */
+/* Regional discovery */
+.provinces-page .province-top {
+    position: relative;
+    overflow: hidden;
+    padding: 32px 0 34px;
+    background:var(--background)
+}
+
+.provinces-page .province-top:after {
+    position: absolute;
+    top: -120px;
+    right: max(7%, calc((100vw - var(--content-width))/2));
+    width: 290px;
+    height: 290px;
+    border:1px solid var(--border);
+    border-radius:50%;
+    content: "";
+    pointer-events: none
+}
+
+.provinces-page .province-top>.container {
+    position: relative;
+    z-index: 1
+}
+
+.provinces-page .province-top .breadcrumbs {
+    margin-bottom: 9px
+}
+
+.provinces-page .province-top .eyebrow {
+    margin-bottom: 7px;
+    color:var(--primary);
+    font-size: 0.6875rem
+}
+
+.provinces-page .province-top h1 {
+    margin: 0 0 7px;
+    color:var(--primary);
+    font-size: clamp(29px, 3.4vw, 39px);
+    letter-spacing: -1px
+}
+
+.provinces-page .province-top p {
+    max-width: 660px;
+    color:var(--primary);
+    font-size: 0.875rem;
+    line-height: 1.75
+}
+
+.provinces-page .province-explorer {
+    padding: 34px 0 42px
+}
+
+.provinces-page .section-head {
+    margin-bottom: 19px
+}
+
+.provinces-page .section-head h2,
+.provinces-page .province-list-heading h2 {
+    margin: 6px 0 5px;
+    color:var(--primary);
+    font-size: clamp(23px, 2.5vw, 29px);
+    letter-spacing: -.7px
+}
+
+.provinces-page .section-head p,
+.provinces-page .province-list-heading p {
+    margin: 0;
+    color:var(--primary);
+    font-size: 0.875rem;
+    line-height: 1.7
+}
+
+.provinces-page .province-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px
+}
+
+.provinces-page .region-card {
+    height: 245px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow: 0 10px 26px rgba(var(--shadow-rgb), 0.071);
+    transition: transform .2s, box-shadow .2s
+}
+
+.provinces-page .region-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(var(--shadow-rgb), 0.125)
+}
+
+.provinces-page .region-card:after {
+    background:var(--primary)
+}
+
+.provinces-page .region-card>div {
+    right: 15px;
+    bottom: 17px;
+    left: 18px
+}
+
+.provinces-page .region-card small {
+    display: inline-flex;
+    margin-bottom: 5px;
+    color:var(--text-secondary);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 1px
+}
+
+.provinces-page .region-card h3 {
+    margin: 0 0 5px;
+    font-size: 23px;
+    letter-spacing: -.4px
+}
+
+.provinces-page .region-card span {
+    display: block;
+    color:var(--surface);
+    font-size: 0.75rem;
+    line-height: 1.55
+}
+
+/* Region tiles: smooth lift with a subtle stagger on the text. */
+.provinces-page .region-card {
+    transform: translateY(0) scale(1);
+    transform-origin: center;
+    transition: transform .58s cubic-bezier(.2, .65, .3, 1);
+    will-change: transform;
+}
+
+.provinces-page .region-card > div,
+.provinces-page .region-card small,
+.provinces-page .region-card h3,
+.provinces-page .region-card span {
+    transition: transform .52s cubic-bezier(.2, .65, .3, 1);
+}
+
+.provinces-page .region-card small { transition-delay: 35ms; }
+.provinces-page .region-card h3 { transition-delay: 65ms; }
+.provinces-page .region-card span { transition-delay: 95ms; }
+
+@media (hover: hover) and (pointer: fine) {
+    .provinces-page .region-card:hover {
+        transform: translateY(-5px) scale(1.006);
+        /* Keep the shadow fixed: animating shadow made the previous hover feel choppy. */
+        box-shadow: 0 10px 26px rgba(var(--shadow-rgb), 0.071);
+    }
+
+    .provinces-page .region-card:hover small { transform: translateY(-2px); }
+    .provinces-page .region-card:hover h3 { transform: translateY(-4px); }
+    .provinces-page .region-card:hover span { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .provinces-page .region-card,
+    .provinces-page .region-card > div,
+    .provinces-page .region-card small,
+    .provinces-page .region-card h3,
+    .provinces-page .region-card span {
+        transition: none;
+        will-change: auto;
+    }
+
+    .provinces-page .region-card:hover,
+    .provinces-page .region-card:hover small,
+    .provinces-page .region-card:hover h3,
+    .provinces-page .region-card:hover span {
+        transform: none;
+    }
+}
+
+.provinces-page .province-list-section {
+    padding: 37px 0 62px;
+    background:var(--background)
+}
+
+.provinces-page .province-list-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 19px
+}
+
+.provinces-page .province-search {
+    display: flex;
+    width: min(100%, 280px);
+    height: 42px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 11px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--surface);
+    color:var(--primary)
+}
+
+.provinces-page .province-search:focus-within {
+    border-color:var(--border);
+    box-shadow: 0 0 0 3px rgba(var(--shadow-rgb), 0.071)
+}
+
+.provinces-page .province-search>span {
+    font-size: 1.1875rem
+}
+
+.provinces-page .province-search input {
+    width: 100%;
+    min-width: 0;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:var(--primary);
+    font: inherit;
+    font-size: 0.8125rem
+}
+
+.provinces-page .province-list-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px
+}
+
+.provinces-page .province-list-card {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 10px;
+    min-width: 0;
+    min-height: 73px;
+    padding: 11px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--surface);
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(var(--shadow-rgb), 0.02);
+    transition: transform .2s, border-color .2s, box-shadow .2s
+}
+
+.provinces-page .province-list-card[hidden] {
+    display: none !important
+}
+
+.provinces-page .province-list-card .category-emoji {
+    grid-column: 1;
+    grid-row: 1/3;
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    border-radius:10px;
+    background:var(--background);
+    color:var(--primary);
+    font-size: 1.1875rem
+}
+
+.provinces-page .province-list-card b {
+    overflow: hidden;
+    color:var(--primary);
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.provinces-page .province-list-card small {
+    margin-top: 2px;
+    color:var(--primary);
+    font-size: 0.6875rem
+}
+
+.provinces-page .province-empty {
+    margin: 16px 0;
+    color:var(--primary);
+    font-size: 0.875rem;
+    text-align: center
+}
+
+@media(max-width:850px) {
+    .provinces-page .province-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .provinces-page .region-card:last-child {
+        grid-column: 1/-1;
+        height: 205px
+    }
+
+    .provinces-page .province-list-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+}
+
+@media(max-width:600px) {
+    .provinces-page .province-top {
+        padding: 23px 0 25px
+    }
+
+    .provinces-page .province-top h1 {
+        font-size: 29px
+    }
+
+    .provinces-page .province-top p {
+        font-size: 0.8125rem
+    }
+
+    .provinces-page .province-explorer {
+        padding: 28px 0 32px
+    }
+
+    .provinces-page .province-grid {
+        grid-template-columns: 1fr;
+        gap: 10px
+    }
+
+    .provinces-page .region-card,
+    .provinces-page .region-card:last-child {
+        grid-column: auto;
+        height: 190px
+    }
+
+    .provinces-page .province-list-section {
+        padding: 29px 0 44px
+    }
+
+    .provinces-page .province-list-heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px
+    }
+
+    .provinces-page .province-search {
+        width: 100%
+    }
+
+    .provinces-page .province-list-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px
+    }
+
+    .provinces-page .province-list-card {
+        grid-template-columns: 32px minmax(0, 1fr);
+        min-height: 66px;
+        gap: 7px;
+        padding: 8px
+    }
+
+    .provinces-page .province-list-card .category-emoji {
+        width: 32px;
+        height: 32px;
+        font-size: 1.0625rem
+    }
+
+    .provinces-page .province-list-card b {
+        font-size: 0.75rem
+    }
+}
+
+/* Refined region search and location cards */
+.provinces-page .province-search {
+    position: relative;
+    width: min(100%, 340px);
+    height: 48px;
+    gap: 10px;
+    padding: 0 14px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--surface);
+    box-shadow: 0 5px 18px rgba(var(--shadow-rgb), 0.039);
+    color:var(--primary);
+    transition: border-color .2s, box-shadow .2s, background .2s
+}
+
+.provinces-page .province-search:hover {
+    border-color:var(--border);
+    box-shadow: 0 8px 22px rgba(var(--shadow-rgb), 0.063)
+}
+
+.provinces-page .province-search:focus-within {
+    border-color:var(--border);
+    background:var(--surface);
+    box-shadow: 0 0 0 4px rgba(var(--shadow-rgb), 0.102), 0 8px 22px rgba(var(--shadow-rgb), 0.051)
+}
+
+.provinces-page .province-search>span {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    place-items: center;
+    border-radius:8px;
+    background:var(--background);
+    color:var(--primary);
+    font-size: 1.125rem
+}
+
+.provinces-page .province-search>span {
+    line-height: 0
+}
+
+.provinces-page .province-search>span svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8
+}
+
+.provinces-page .province-search input {
+    height: 100%;
+    font-size: 0.875rem
+}
+
+.provinces-page .province-search input::placeholder {
+    color:var(--primary)
+}
+
+.provinces-page .region-card {
+    background-size: cover;
+    background-position: center;
+    isolation: isolate
+}
+
+.provinces-page .region-card:before {
+    position: absolute;
+    inset: 0;
+    background:linear-gradient(135deg, var(--surface), transparent 48%);
+    content: "";
+    pointer-events: none
+}
+
+.provinces-page .region-card:after {
+    background:var(--primary)
+}
+
+.provinces-page .region-card>div {
+    bottom: 17px;
+    left: 19px
+}
+
+.provinces-page .region-card small {
+    padding: 5px 8px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--primary);
+    color:var(--text-secondary);
+    backdrop-filter: blur(6px)
+}
+
+.provinces-page .region-card h3 {
+    font-size: 25px;
+    text-shadow: 0 2px 12px rgba(var(--shadow-rgb), 0.333)
+}
+
+.provinces-page .region-card span {
+    max-width: 95%;
+    color:var(--surface);
+    font-size: 0.75rem
+}
+
+.provinces-page .province-list-card {
+    position: relative;
+    overflow: hidden;
+    grid-template-columns: 42px minmax(0, 1fr);
+    min-height: 82px;
+    padding: 13px;
+    border-color:var(--border);
+    border-radius:12px;
+    box-shadow: 0 5px 18px rgba(var(--shadow-rgb), 0.031)
+}
+
+.provinces-page .province-list-card:after {
+    position: absolute;
+    right: -19px;
+    bottom: -28px;
+    width: 76px;
+    height: 76px;
+    border:1px solid var(--border);
+    border-radius:50%;
+    content: "";
+    pointer-events: none
+}
+
+.provinces-page .province-list-card .category-emoji {
+    position: relative;
+    z-index: 1;
+    width: 42px;
+    height: 42px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--background);
+    color:var(--primary);
+    font-size: 19px
+}
+
+.provinces-page .province-list-card b {
+    position: relative;
+    z-index: 1;
+    font-size: 0.875rem;
+    letter-spacing: -.1px
+}
+
+.provinces-page .province-list-card small {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color:var(--primary);
+    font-size: 0.75rem
+}
+
+.provinces-page .province-list-card small:before {
+    width: 5px;
+    height: 5px;
+    border-radius:50%;
+    background:var(--primary);
+    content: ""
+}
+
+.provinces-page .province-empty {
+    padding: 20px;
+    border:1px dashed var(--border);
+    border-radius:12px;
+    background:var(--surface)
+}
+
+@media(max-width:600px) {
+    .provinces-page .province-search {
+        width: 100%;
+        height: 46px
+    }
+
+    .provinces-page .province-list-card {
+        grid-template-columns: 36px minmax(0, 1fr);
+        min-height: 72px;
+        padding: 10px
+    }
+
+    .provinces-page .province-list-card .category-emoji {
+        width: 36px;
+        height: 36px
+    }
+
+    .provinces-page .province-list-card b {
+        font-size: 0.75rem
+    }
+
+    .provinces-page .province-list-card small {
+        font-size: 0.6875rem
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .provinces-page .region-card,
+    .provinces-page .province-list-card {
+        transition: none
+    }
+}
+
+
+/* Province tiles: refined movement that keeps the marker's original color. */
+.provinces-page .province-list-card {
+    transform-origin: center;
+    transition: transform .3s cubic-bezier(.2, .7, .25, 1),
+        box-shadow .3s ease, border-color .3s ease;
+}
+
+.provinces-page .province-list-card::after {
+    transition: transform .35s ease, border-color .35s ease;
+}
+
+.provinces-page .province-list-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--primary) 18%, var(--border));
+    box-shadow: 0 11px 26px rgba(var(--shadow-rgb), .085);
+}
+
+.provinces-page .province-list-card:hover::after {
+    transform: translate(-3px, -3px) scale(1.04);
+}
+
+.provinces-page .province-list-card:hover .category-emoji {
+    border-color: var(--border);
+    background: var(--background);
+    color: var(--primary);
+}
+
+.provinces-page .province-list-card:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .provinces-page .province-list-card,
+    .provinces-page .province-list-card::after {
+        transition: none;
+    }
+
+    .provinces-page .province-list-card:hover {
+        transform: none;
+    }
+}
+
+/* A restrained folded-map mark replaces the bright location-pin emoji. */
+.provinces-page .province-list-card .category-emoji {
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+}
+
+.provinces-page .province-list-card .category-emoji svg {
+    width: 21px;
+    height: 21px;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.provinces-page .province-list-card .category-emoji svg circle {
+    fill: var(--gold);
+    stroke: none;
+}
